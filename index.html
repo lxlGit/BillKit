@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BillKit — Clean freelance invoices, offline. $9.99 once.</title>
+<meta name="description" content="BillKit is a single-file, offline invoice and quote generator for freelancers. Create professional PDFs with zero accounts, zero subscriptions, and zero data collection. $9.99 once, yours forever.">
+<meta name="theme-color" content="#0B1220">
+<style>
+  :root{
+    --ink:#0F172A; --ink2:#334155; --muted:#64748B; --faint:#94A3B8;
+    --line:#E2E8F0; --line-soft:#EEF2F6; --canvas:#F8FAFC; --paper:#fff;
+    --brand:#0F766E; --brand-dark:#115E59; --brand-soft:#CCFBF1; --brand-bright:#2DD4BF;
+    --night:#0B1220; --night2:#111C2E;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--ui);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+  h1,h2,h3{letter-spacing:-.025em;line-height:1.15;margin:0}
+  h1{font-size:clamp(38px,5vw,62px);font-weight:800}
+  h1 em{white-space:nowrap}
+  h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+  h3{font-size:17px;font-weight:750}
+  p{margin:0}
+  .lead{font-size:clamp(16px,1.5vw,19px);color:var(--ink2);line-height:1.65}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:9px;padding:13px 21px;font:inherit;font-weight:750;font-size:14px;cursor:pointer;transition:.18s ease;white-space:nowrap}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(15,118,110,.22)}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-bright{background:var(--brand-bright);color:#052E2B;box-shadow:0 8px 26px rgba(45,212,191,.25)}
+  .btn-bright:hover{background:#5EEAD4}
+  .btn-ghost{background:transparent;color:inherit;border-color:rgba(255,255,255,.26)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-outline{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-outline:hover{border-color:#CBD5E1;background:#FCFDFE}
+  .btn-lg{padding:16px 26px;font-size:15px}
+
+  /* header */
+  .site-header{height:70px;display:flex;align-items:center;border-bottom:1px solid var(--line-soft);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);z-index:50}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.03em}
+  .logo-mark{width:30px;height:30px;border-radius:8px;background:var(--night);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:28px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+  .nav-links a:hover{color:var(--brand)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:var(--night);color:#fff;padding:88px 0 92px}
+  .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,#000,transparent 92%)}
+  .hero::after{content:'';position:absolute;width:640px;height:640px;border-radius:50%;right:-160px;top:-260px;background:radial-gradient(circle,rgba(15,118,110,.34),transparent 68%)}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.03fr .97fr;gap:64px;align-items:center}
+  .hero .eyebrow{color:var(--brand-bright)}
+  .hero h1{margin:22px 0 24px}
+  .hero h1 em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--brand-bright);letter-spacing:-.02em}
+  .hero .lead{color:#C7D2DE;max-width:530px}
+  .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
+  .hero-actions .btn-ghost{display:inline-flex}
+  .hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}
+  .hero-meta span{font-size:11.5px;color:#94A3B8;border:1px solid rgba(148,163,184,.22);border-radius:999px;padding:6px 11px;background:rgba(255,255,255,.03)}
+
+  /* hero mock */
+  .mock-stage{position:relative;padding:18px 0 18px 22px}
+  .mock-paper{background:#fff;color:var(--ink);border-radius:12px;padding:34px 36px;box-shadow:0 30px 70px rgba(0,0,0,.36);transform:rotate(-1.4deg);max-width:470px;margin-left:auto}
+  .mock-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+  .mock-top b{font-size:24px;letter-spacing:-.04em;text-transform:uppercase}
+  .mock-top small{color:var(--muted);font-family:ui-monospace,monospace;font-size:9px;display:block;margin-top:6px}
+  .mock-brand{text-align:right;font-weight:750;font-size:11px}
+  .mock-brand span{display:block;color:var(--muted);font-weight:400;font-size:9px}
+  .mock-rule{height:4px;background:#166534;border-radius:3px;margin:18px 0 20px}
+  .mock-meta{display:flex;gap:36px;margin-bottom:18px}
+  .mock-meta small{display:block;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:800}
+  .mock-meta b{font-size:10.5px}
+  .mock-parties{display:flex;gap:28px;margin-bottom:20px}
+  .mock-parties div{flex:1;font-size:9.5px;color:var(--ink2);line-height:1.5}
+  .mock-parties b{display:block;color:var(--faint);font-size:8px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+  .mock-lines{border-top:1px solid var(--line)}
+  .mock-line{display:flex;justify-content:space-between;gap:16px;font-size:9.5px;padding:8px 0;border-bottom:1px solid var(--line-soft);color:var(--ink2)}
+  .mock-line i{font-style:normal;color:var(--faint);width:22px}
+  .mock-line span{flex:1}
+  .mock-line b{color:var(--ink);font-family:ui-monospace,monospace}
+  .mock-total{margin:14px 0 0 auto;width:58%}
+  .mock-total div{display:flex;justify-content:space-between;font-size:9.5px;padding:3px 0;color:var(--muted)}
+  .mock-total div:last-child{border-top:2px solid #166534;margin-top:6px;padding-top:8px;color:var(--ink);font-weight:800;font-size:12px}
+  .float-badge{position:absolute;z-index:3;background:#fff;border-radius:9px;box-shadow:0 14px 32px rgba(0,0,0,.25);padding:10px 14px;font-size:11px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .float-badge.one{top:2px;left:-6px}
+  .float-badge.two{bottom:16px;left:12px}
+  .float-badge i{font-style:normal;font-size:15px;color:var(--brand)}
+
+  /* trust strip */
+  .trust{border-bottom:1px solid var(--line-soft);background:#fff;padding:26px 0}
+  .trust-row{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+  .trust-item{display:flex;align-items:center;gap:9px;color:var(--ink2);font-size:12.5px;font-weight:650}
+  .trust-item i{font-style:normal;color:var(--brand);font-size:16px}
+
+  /* generic sections */
+  section.block{padding:92px 0}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 52px}
+  .section-head .eyebrow{margin-bottom:14px}
+  .section-head p{margin-top:16px;color:var(--muted);font-size:16px}
+  .soft{background:var(--canvas)}
+
+  /* features */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feature{background:#fff;border:1px solid var(--line);border-radius:13px;padding:26px;transition:.2s}
+  .feature:hover{border-color:#B7E4DF;box-shadow:0 12px 30px rgba(15,23,42,.06);transform:translateY(-3px)}
+  .feature .ic{width:38px;height:38px;border-radius:10px;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;margin-bottom:17px;font-size:18px;font-weight:800}
+  .feature p{margin-top:9px;color:var(--muted);font-size:13.5px;line-height:1.6}
+
+  /* demo */
+  .demo-shell{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(15,23,42,.09)}
+  .demo-bar{height:42px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#F8FAFC;border-bottom:1px solid var(--line)}
+  .demo-dots{display:flex;gap:5px;margin-right:8px}
+  .demo-dots i{width:8px;height:8px;border-radius:50%;background:#CBD5E1;display:block}
+  .demo-bar span{font-size:11px;color:var(--muted);font-family:ui-monospace,monospace}
+  .demo-tag{margin-left:auto;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;border-radius:5px;padding:3px 8px;font-size:10px;font-weight:800;letter-spacing:.08em}
+  .demo-shell iframe{display:block;width:100%;height:640px;border:0;background:var(--canvas)}
+  .demo-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .demo-foot a{color:var(--brand);font-weight:750}
+
+  /* comparison */
+  .compare{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;font-size:13.5px}
+  .compare th,.compare td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line-soft)}
+  .compare thead th{background:#F8FAFC;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .compare thead th:nth-child(2){background:#ECFDF5;color:var(--brand-dark)}
+  .compare td:first-child{font-weight:650;color:var(--ink2)}
+  .compare td:nth-child(2){background:#F6FEFB;font-weight:650}
+  .compare tr:last-child td{border-bottom:0}
+  .compare .yes{color:var(--brand);font-weight:800}
+  .compare .no{color:var(--faint)}
+  .compare .price{font-size:17px;font-weight:800;color:var(--ink)}
+  .compare small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:2px}
+
+  /* faq */
+  .faq{max-width:790px;margin:0 auto}
+  .faq details{border:1px solid var(--line);border-radius:11px;background:#fff;margin-bottom:10px;overflow:hidden}
+  .faq summary{cursor:pointer;list-style:none;padding:17px 20px;font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:'+';margin-left:auto;color:var(--muted);font-size:19px;font-weight:400;line-height:1}
+  .faq details[open] summary::after{content:'−'}
+  .faq summary:hover{background:#FCFDFE}
+  .faq .ans{padding:0 20px 18px;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .faq .ans a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+
+  /* final cta */
+  .final{background:var(--night);color:#fff;text-align:center;padding:82px 0;position:relative;overflow:hidden}
+  .final::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;left:50%;top:-320px;transform:translateX(-50%);background:radial-gradient(circle,rgba(15,118,110,.4),transparent 70%)}
+  .final .wrap{position:relative;z-index:2}
+  .final h2{max-width:680px;margin:0 auto}
+  .final p{color:#B8C5D4;margin:18px auto 30px;max-width:540px}
+  .final .btn{background:var(--brand-bright);color:#052E2B}
+  .final .btn:hover{background:#5EEAD4}
+  .final small{display:block;color:#7C8DA3;font-size:11.5px;margin-top:18px}
+
+  /* footer */
+  footer{background:#080E19;color:#94A3B8;padding:56px 0 30px;font-size:12.5px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.25fr;gap:34px;padding-bottom:36px;border-bottom:1px solid rgba(148,163,184,.14)}
+  .foot-grid h4{color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
+  .foot-grid a{display:block;padding:4px 0}
+  .foot-grid a:hover{color:var(--brand-bright)}
+  .foot-brand p{margin-top:13px;max-width:290px;line-height:1.7}
+  .crosslink{border:1px solid rgba(148,163,184,.18);border-radius:10px;padding:14px;line-height:1.6}
+  .crosslink b{color:#fff}
+  .crosslink a{color:var(--brand-bright);font-weight:700;margin-top:5px}
+  .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;color:#64748B;font-size:11.5px}
+
+  /* toast */
+  .notice{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);z-index:100;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 44px rgba(15,23,42,.2);border-radius:11px;padding:14px 18px;max-width:min(520px,calc(100% - 32px));font-size:13px;opacity:0;pointer-events:none;transition:.22s}
+  .notice.show{opacity:1;transform:translate(-50%,0)}
+  .notice b{display:block;margin-bottom:3px}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:42px}
+    .mock-stage{padding-left:0}
+    .mock-paper{margin:0 auto;transform:none;max-width:520px}
+    .float-badge.one{left:0}.float-badge.two{left:-4px}
+    .features{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:620px){
+    section.block{padding:66px 0}
+    .hero{padding:64px 0 70px}
+    .features{grid-template-columns:1fr}
+    .hero-actions .btn{width:100%}
+    .compare th,.compare td{padding:11px 10px;font-size:12px}
+    .demo-shell iframe{height:560px}
+    .foot-grid{grid-template-columns:1fr}
+    .wrap{width:min(1120px,calc(100% - 28px))}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="logo-mark">B</span> BillKit</a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#compare">Why not SaaS?</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#demo" class="btn btn-outline" style="padding:10px 16px">Try Demo</a>
+      <button type="button" class="btn btn-primary buy" style="padding:10px 16px">Buy — $9.99</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Offline · One-time purchase · No account</div>
+        <h1>Clean invoices,<br><em>zero subscriptions.</em></h1>
+        <p class="lead">Create &amp; export clean freelance invoices offline. <strong>$9.99 once, yours forever.</strong> Clean, watermark-free PDF export generated locally via your browser's native print dialog — one HTML file, no sign-up, no cloud.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-bright btn-lg buy">Buy BillKit — $9.99</button>
+          <a href="#demo" class="btn btn-ghost btn-lg">Try Live Demo <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-meta">
+          <span>✓ Works offline</span><span>✓ Single HTML file</span><span>✓ Invoices &amp; quotes</span><span>✓ Zero tracking</span>
+        </div>
+      </div>
+      <div class="mock-stage" aria-hidden="true">
+        <div class="float-badge one"><i>↧</i> One file. Yours forever.</div>
+        <div class="float-badge two"><i>◉</i> 100% offline &amp; private</div>
+        <div class="mock-paper">
+          <div class="mock-top">
+            <div><b>Invoice</b><small>No. INV-001</small></div>
+            <div class="mock-brand">Sample Studio<span>hello@sample.studio</span></div>
+          </div>
+          <div class="mock-rule"></div>
+          <div class="mock-meta">
+            <div><small>Issued</small><b>Dec 08, 2026</b></div>
+            <div><small>Due date</small><b>Dec 22, 2026</b></div>
+          </div>
+          <div class="mock-parties">
+            <div><b>From</b>Sample Studio<br>1 Sample Street<br>Sample City, CA 00000</div>
+            <div><b>Bill to</b>Sample Client Co.<br>2 Sample Avenue<br>Sample City, CA 00000</div>
+          </div>
+          <div class="mock-lines">
+            <div class="mock-line"><i>01</i><span>Sample service item</span><b>$300.00</b></div>
+            <div class="mock-line"><i>02</i><span>Sample product item</span><b>$300.00</b></div>
+            <div class="mock-line"><i>03</i><span>Sample hourly work</span><b>$240.00</b></div>
+          </div>
+          <div class="mock-total">
+            <div><span>Subtotal</span><span>$840.00</span></div>
+            <div><span>Sample Tax (10%)</span><span>$84.00</span></div>
+            <div><span>Total Due</span><span>$924.00</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="wrap trust-row">
+      <div class="trust-item"><i>◈</i> No account, no login, no cloud</div>
+      <div class="trust-item"><i>◈</i> Your data never leaves your browser</div>
+      <div class="trust-item"><i>◈</i> Watermark-free PDF export</div>
+      <div class="trust-item"><i>◈</i> Unlimited invoices &amp; clients</div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Everything you need. Nothing you don't.</div>
+        <h2>A tiny tool that does the whole job</h2>
+        <p>Built for freelancers who would rather do the work than manage another subscription.</p>
+      </div>
+      <div class="features">
+        <div class="feature"><div class="ic">⇄</div><h3>Invoices &amp; quotes, one click apart</h3><p>Switch document type instantly. Numbering, labels and totals adapt automatically.</p></div>
+        <div class="feature"><div class="ic">◫</div><h3>Live A4 preview</h3><p>Every keystroke updates a clean, print-ready document. No layout fiddling, no surprises.</p></div>
+        <div class="feature"><div class="ic">↧</div><h3>True PDF export</h3><p>Clean, watermark-free PDF export generated locally via your browser's native print dialog.</p></div>
+        <div class="feature"><div class="ic">◎</div><h3>Client address book</h3><p>Save clients once, load them into any document. Keep tax IDs and payment notes alongside.</p></div>
+        <div class="feature"><div class="ic">∑</div><h3>Built-in calculations</h3><p>Quantities, rates, discounts, tax and seven currencies — calculated live and formatted correctly.</p></div>
+        <div class="feature"><div class="ic">⇩</div><h3>JSON backup &amp; restore</h3><p>One click exports everything. Move it to another device or import it back in seconds.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="block soft" id="demo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">No sign-up. No credit card.</div>
+        <h2>Try the real thing, right here</h2>
+        <p>This is the real application — edit the sample invoice, add your own line items, switch to a quote, and explore every editor feature. PDF export is reserved for the full version. The demo uses its own private storage.</p>
+      </div>
+      <div class="demo-shell">
+        <div class="demo-bar">
+          <div class="demo-dots"><i></i><i></i><i></i></div>
+          <span>billkit-app.html — live demo</span>
+          <span class="demo-tag">DEMO MODE</span>
+        </div>
+        <iframe id="demoFrame" src="billkit-app.html?demo=1" title="BillKit interactive demo" loading="lazy"></iframe>
+        <div class="demo-foot">
+          <span>Demo data is isolated from the paid app. PDF export is disabled here and printouts are watermarked.</span>
+          <a href="billkit-app.html?demo=1" target="_blank" rel="noopener">Open full demo in a new tab ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="block" id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The math is simple</div>
+        <h2>Pay once. Or rent forever.</h2>
+        <p>A subscription invoice tool costs more in four months than BillKit costs for a lifetime.</p>
+      </div>
+      <table class="compare">
+        <thead><tr><th>What matters</th><th>BillKit — $9.99 once</th><th>Subscription invoice SaaS</th></tr></thead>
+        <tbody>
+          <tr><td>Price</td><td><span class="price">$9.99 one time</span><small>No renewal, ever</small></td><td>$15–$30 / month<br><small>$180–$360 per year</small></td></tr>
+          <tr><td>Account required</td><td class="yes">✓ None</td><td class="no">Usually yes</td></tr>
+          <tr><td>Works offline</td><td class="yes">✓ Yes, fully</td><td class="no">Internet required</td></tr>
+          <tr><td>Where your data lives</td><td class="yes">✓ Only in your browser</td><td class="no">On someone else's server</td></tr>
+          <tr><td>PDF export</td><td class="yes">✓ Native, unlimited</td><td>Plan limits / branded free tier</td></tr>
+          <tr><td>Full JSON backup</td><td class="yes">✓ Built in</td><td>Varies — sometimes locked</td></tr>
+          <tr><td>Clients &amp; document history</td><td class="yes">✓ Unlimited</td><td>Capped by plan</td></tr>
+          <tr><td>Access if you stop paying</td><td class="yes">✓ Yours forever</td><td class="no">Ends with cancellation</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block soft" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Good questions</div>
+        <h2>Frequently asked</h2>
+      </div>
+      <div class="faq">
+        <details open><summary>Is BillKit really 100% offline?</summary><div class="ans">Yes. The paid deliverable is one HTML file with everything embedded. It makes no network requests, sends no telemetry, and needs no account. Open it from your Desktop, a USB stick, or anywhere — it works the same.</div></details>
+        <details><summary>How do I export my invoice as a PDF?</summary><div class="ans">Click <strong>Export / Print PDF</strong> and select <strong>Save as PDF</strong> in your browser's print dialog. For the cleanest layout, uncheck <strong>Headers and footers</strong> to hide the date, URL, and page numbers.</div></details>
+        <details><summary>Where is my data stored? Can I lose it?</summary><div class="ans">Everything lives in your browser's localStorage under <code>billkit_data_v1</code> — your profile, client book, saved documents and settings. Nothing is uploaded. Clearing browser data or using private mode will erase it, so use "Export JSON Backup" periodically and keep the file somewhere safe. You can restore it with "Import JSON Backup" on any device.</div></details>
+        <details><summary>Can I make quotes as well as invoices?</summary><div class="ans">Yes. The document type toggle switches between INVOICE and QUOTE, updates the numbering prefix (INV / QTE), swaps "Due Date" for "Valid Until", and relabels the final total.</div></details>
+        <details><summary>Which currencies are supported?</summary><div class="ans">USD, EUR, GBP, CAD, AUD, JPY and CNY, each with the right symbol and decimal behavior. You can also choose from five accent colors for the document header.</div></details>
+        <details><summary>How do I receive the app after buying?</summary><div class="ans">Checkout takes you straight to the live <code>billkit-app.html</code>. Use your browser's <strong>Save Page As</strong> (网页另存为) to keep a local copy for offline use; your Paddle receipt also includes the file. No license check or online activation.</div></details>
+        <details><summary>What if it's not for me?</summary><div class="ans">There's a 14-day refund window. See the <a href="refund.html">refund policy</a> for how to request one through Paddle.</div></details>
+        <details><summary>Can I use it on more than one computer?</summary><div class="ans">Yes. Copy the HTML file to as many machines as you like. Data does not sync automatically (there is no cloud), but you can move it with a JSON backup.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap">
+      <h2>Your next invoice in two minutes.</h2>
+      <p>One payment. One file. No dashboard to maintain, no seat to renew, no data to hand over.</p>
+      <button type="button" class="btn btn-lg buy">Buy BillKit — $9.99</button>
+      <small>One-time payment via Paddle · 14-day refund policy · Instant download</small>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="logo"><span class="logo-mark">B</span> BillKit</a>
+        <p>Offline, single-file invoice and quote generation for freelancers and solo creators. Zero accounts, zero monthly fees.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="#features">Features</a><a href="#demo">Live demo</a><a href="#compare">Why not SaaS?</a><a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a>
+      </div>
+      <div class="crosslink">
+        <b>Need to track deductible expenses too?</b><br>
+        Check out Ledgerly — a simple, private ledger for freelancers who want their books as clean as their invoices.<br>
+        <a href="https://lxlgit.github.io/Ledgerly/" target="_blank" rel="noopener">Explore Ledgerly ↗</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> BillKit. A one-time purchase, not a subscription.</span>
+      <span>Payments processed by Paddle. BillKit is not affiliated with Paddle or Ledgerly.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="notice" id="notice"><b>Checkout unavailable</b><span id="noticeText"></span></div>
+
+<!-- Paddle Billing v2 — live client token and one-time price -->
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var PADDLE_CLIENT_TOKEN = 'live_63be8800ed3c3714f40cd29d0f9';
+  var PADDLE_PRICE_ID = 'pri_01m9a44e08bmw98kn2tjc74k0c';
+  var SUCCESS_URL = 'https://lxlgit.github.io/BillKit/billkit-app.html';
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function showNotice(msg){
+    document.getElementById('noticeText').textContent = msg;
+    var el = document.getElementById('notice');
+    el.classList.add('show');
+    clearTimeout(showNotice._t);
+    showNotice._t = setTimeout(function(){ el.classList.remove('show'); }, 6000);
+  }
+  function initPaddle(){
+    if(!window.Paddle || !Paddle.Initialize || !Paddle.Checkout){
+      showNotice('Checkout could not load. Please refresh the page and try again.');
+      return;
+    }
+    try{
+      Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN });
+      var on = Paddle.On || Paddle.on;
+      if(on){
+        on.call(Paddle, 'checkout.error', function(){ showNotice('Checkout ran into a problem. Please try again.'); });
+        on.call(Paddle, 'checkout.payment.error', function(){ showNotice('The payment was not completed. Please try again.'); });
+      }
+    }catch(e){
+      console.error('Paddle initialization failed', e);
+      showNotice('Checkout could not start. Please refresh the page and try again.');
+    }
+  }
+  function checkout(){
+    if(!window.Paddle || !window.Paddle.Checkout){
+      showNotice('Checkout could not load. Please refresh the page and try again.');
+      return;
+    }
+    try{
+      Paddle.Checkout.open({
+        settings: { successUrl: SUCCESS_URL, theme: 'light' },
+        items: [{ priceId: PADDLE_PRICE_ID, quantity: 1 }]
+      });
+    }catch(e){
+      console.error('Paddle checkout failed to open', e);
+      showNotice('Checkout could not open. Please try again.');
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.buy'), function(b){
+    b.addEventListener('click', checkout);
+  });
+  window.addEventListener('message', function(e){
+    var frame = document.getElementById('demoFrame');
+    if(e.data && e.data.type === 'billkit-buy' && frame && e.source === frame.contentWindow){
+      document.querySelector('.final').scrollIntoView({behavior:'smooth'});
+      checkout();
+    }
+  });
+  initPaddle();
+})();
+</script>
+</body>
+</html>
